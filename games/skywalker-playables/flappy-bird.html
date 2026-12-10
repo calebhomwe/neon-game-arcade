@@ -622,7 +622,7 @@ if(tCard)tCard.innerHTML='Best '+S.best+cfg.unit+' \u00B7 LVL '+l+' \u00B7 \u260
 if(tShop)for(let i=0;i<tShop.children.length;i++){const bd=tShop.children[i],s=SKINS[i],own=S.skins.indexOf(s[0])>=0;
 bd.textContent=own?(S.skin===s[0]?s[0]+' \u2713':s[0]):s[0]+' \u00B7 '+s[1]+' coins';
 bd.style.opacity=own||S.coins>=s[1]?'1':'.55';bd.style.borderColor=S.skin===s[0]?cfg.color:'rgba(255,255,255,.3)'}}
-function drawTip(X,w,y){X.save();X.globalAlpha=.85;X.fillStyle='#fff';X.font='13px "Segoe UI",sans-serif';X.textAlign='center';X.fillText('Tip: '+tip(),w/2,y);X.restore()}
+function drawTip(X,w,y){X.save();X.globalAlpha=.85;X.fillStyle='#fff';X.font='13px "Segoe UI",sans-serif';X.textAlign='center';var words=('Tip: '+tip()).split(' '),ln='',lines=[],max=w-28;for(var i=0;i<words.length;i++){var t=ln?ln+' '+words[i]:words[i];if(ln&&X.measureText(t).width>max){lines.push(ln);ln=words[i]}else ln=t}if(ln)lines.push(ln);for(var j=0;j<lines.length;j++)X.fillText(lines[j],w/2,y+j*16);X.restore()}
 const tick0=SKY.tick;
 SKY.tick=function(state,score){tick0(state,score);
 const sc=state==='ready'?'title':(state==='over'||state==='win'||state==='done'?'over':'play');
@@ -632,7 +632,7 @@ if(sc==='play'&&typeof score==='number'&&score!==lastScore){lastScore=score;S.cu
 if(!S.dailyOK&&!cfg.lower&&score>=goal()){S.dailyOK=true;S.coins+=10;S.stars++;toast('\u2600 Daily challenge done! +10 coins \u00B7 +1 star');SKY.sfx('win',{volume:.45});repaint()}
 const n=performance.now();if(n-lastSave>1500){lastSave=n;save()}}};
 retryB=document.createElement('button');retryB.type='button';retryB.id='pkRetry';retryB.textContent='▶ Retry';
-retryB.style.cssText='position:fixed;left:50%;top:62%;transform:translateX(-50%);z-index:7;display:none;min-width:130px;min-height:48px;border-radius:24px;border:2px solid '+cfg.color+';background:rgba(10,10,46,.92);color:#fff;font:900 16px "Segoe UI",sans-serif;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.5)';
+retryB.style.cssText='position:fixed;left:50%;top:70%;transform:translateX(-50%);z-index:7;display:none;min-width:130px;min-height:48px;border-radius:24px;border:2px solid '+cfg.color+';background:rgba(10,10,46,.92);color:#fff;font:900 16px "Segoe UI",sans-serif;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.5)';
 retryB.addEventListener('click',function(e){e.stopPropagation();retryTap();});document.body.appendChild(retryB);
 function retryTap(){var c=document.querySelector('canvas');if(!c)return;var r=c.getBoundingClientRect();var x=r.left+r.width/2,y=r.top+r.height*0.42;
 ['pointerdown','pointerup'].forEach(function(t){try{c.dispatchEvent(new PointerEvent(t,{bubbles:true,cancelable:true,clientX:x,clientY:y,pointerId:1,pointerType:'touch',isPrimary:true}))}catch(e){}});

@@ -127,7 +127,7 @@ if(tCard)tCard.innerHTML='Best '+S.best+cfg.unit+' \u00B7 LVL '+l+' \u00B7 \u260
 if(tShop)for(let i=0;i<tShop.children.length;i++){const bd=tShop.children[i],s=SKINS[i],own=S.skins.indexOf(s[0])>=0;
 bd.textContent=own?(S.skin===s[0]?s[0]+' \u2713':s[0]):s[0]+' \u00B7 '+s[1]+' coins';
 bd.style.opacity=own||S.coins>=s[1]?'1':'.55';bd.style.borderColor=S.skin===s[0]?cfg.color:'rgba(255,255,255,.3)'}}
-function drawTip(X,w,y){X.save();X.globalAlpha=.85;X.fillStyle='#fff';X.font='13px "Segoe UI",sans-serif';X.textAlign='center';X.fillText('Tip: '+tip(),w/2,y);X.restore()}
+function drawTip(X,w,y){X.save();X.globalAlpha=.85;X.fillStyle='#fff';X.font='13px "Segoe UI",sans-serif';X.textAlign='center';var words=('Tip: '+tip()).split(' '),ln='',lines=[],max=w-28;for(var i=0;i<words.length;i++){var t=ln?ln+' '+words[i]:words[i];if(ln&&X.measureText(t).width>max){lines.push(ln);ln=words[i]}else ln=t}if(ln)lines.push(ln);for(var j=0;j<lines.length;j++)X.fillText(lines[j],w/2,y+j*16);X.restore()}
 const tick0=SKY.tick;
 SKY.tick=function(state,score){tick0(state,score);
 const sc=state==='ready'?'title':(state==='over'||state==='win'||state==='done'?'over':'play');
